@@ -1,0 +1,246 @@
+{
+  "songs": [
+    {
+      "id": "new_e1",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 1,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "https://dn721507.ca.archive.org/0/items/02-song-2/Lydia_Rai_-_NAYA_NAYA_UMANGA_____Official_Lyrical_Video_____New_Nepali_Christian_Song_2020%28256k%29%20-%20Copy.mp3",
+      "subCategory": "Putra Aradhana"
+    },
+    {
+      "id": "new_n1",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 1,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "पुत्र आराधना"
+    },
+    {
+      "id": "new_e2",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 2,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Pita Aradhana"
+    },
+    {
+      "id": "new_n2",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 2,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "पिता आराधना"
+    },
+    {
+      "id": "new_e3",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 3,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Dhanyabad"
+    },
+    {
+      "id": "new_n3",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 3,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "धन्यवाद"
+    },
+    {
+      "id": "new_e4",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 4,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Putra Prathan"
+    },
+    {
+      "id": "new_n4",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 4,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "पुत्र प्रार्थना"
+    },
+    {
+      "id": "new_e5",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 5,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Pita Prathan"
+    },
+    {
+      "id": "new_n5",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 5,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "पिता प्रार्थना"
+    },
+    {
+      "id": "new_e6",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 6,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Susamachar"
+    },
+    {
+      "id": "new_n6",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 6,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "सुसमाचार"
+    },
+    {
+      "id": "new_e7",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 7,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Protsahan"
+    },
+    {
+      "id": "new_n7",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 7,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "प्रोत्साहन"
+    },
+    {
+      "id": "new_e8",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 8,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Vivah"
+    },
+    {
+      "id": "new_n8",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 8,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "विवाह"
+    },
+    {
+      "id": "new_e9",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 9,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Mrityu"
+    },
+    {
+      "id": "new_n9",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 9,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "मृत्यु"
+    },
+    {
+      "id": "new_e10",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 10,
+      "title": "New hymns will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Jawan harulai"
+    },
+    {
+      "id": "new_n10",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 10,
+      "title": "नयाँ भजनहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "जवानहरूलाई"
+    },
+    {
+      "id": "new_e11",
+      "categoryId": "new_hymns",
+      "language": "english",
+      "songNumber": 11,
+      "title": "New songs will be added here soon!",
+      "lyrics": "Lyrics go here...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "Children Ministry Songs"
+    },
+    {
+      "id": "new_n11",
+      "categoryId": "new_hymns",
+      "language": "nepali",
+      "songNumber": 11,
+      "title": "नयाँ गीतहरू यहाँ चाँडै थपिनेछन्!",
+      "lyrics": "भजन यहाँ...",
+      "description": "",
+      "youtubeUrl": "",
+      "subCategory": "बाल सेवकाईका गीतहरू"
+    }
+  ]
+}

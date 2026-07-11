@@ -32,7 +32,7 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
       playerHeight.value = withTiming(0);
     } else {
       setIsPlayerVisible(true);
-      playerHeight.value = withTiming(140); 
+      playerHeight.value = withTiming(200); // Increased height for the new slider UI
     }
   };
 
@@ -126,7 +126,11 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
 
       <Animated.View style={[styles.playerContainer, { backgroundColor: currentColors.card }, animatedPlayerStyle]}>
         {song?.audioUrl ? (
-          <WebViewPlayer audioUrl={song.audioUrl} songTitle={song.title} />
+          <WebViewPlayer 
+            audioUrl={song.audioUrl} 
+            songTitle={song.title} 
+            themeColors={currentColors} 
+          />
         ) : (
           <Text style={{ textAlign: 'center', padding: 20, color: currentColors.secondaryText }}>No audio available for this hymn.</Text>
         )}

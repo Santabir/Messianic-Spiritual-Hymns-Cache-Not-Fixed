@@ -9,16 +9,19 @@ import CategoryScreen from './src/screens/CategoryScreen';
 import LanguageScreen from './src/screens/LanguageScreen';
 import LyricsScreen from './src/screens/LyricsScreen';
 import SongListScreen from './src/screens/SongListScreen';
-import NotificationScreen from './src/screens/NotificationScreen'; // Import the new screen
+import NotificationScreen from './src/screens/NotificationScreen'; 
 import { colors } from './src/theme/colors';
 import type { RootStackParamList } from './src/types/navigation';
 import { SettingsProvider, useSettings } from './src/context/SettingsContext';
 import { FavoritesProvider } from './src/context/FavoritesContext';
-import { NotificationProvider } from './src/context/NotificationContext'; // Import the new provider
+import { NotificationProvider } from './src/context/NotificationContext'; 
 import FavoritesScreen from './src/screens/FavoritesScreen';
 import DownloadAllScreen from './src/screens/DownloadAllScreen';
 import NotificationDetailScreen from './src/screens/NotificationDetailScreen';
 import AboutAppScreen from './src/screens/AboutAppScreen';
+
+// Import the sync function to fetch GitHub updates
+import { syncHymns } from './src/utils/hymnsData';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -83,6 +86,11 @@ export default function App() {
   useEffect(() => {
     async function prepare() {
       try {
+        // 1. Start the sync, but DO NOT 'await' it! 
+        // This lets it run invisibly in the background.
+        syncHymns(); 
+        
+        // 2. The app immediately moves to this step and opens instantly using existing data.
         await new Promise(resolve => setTimeout(resolve, 600));
       } catch (e) {
         console.warn(e);

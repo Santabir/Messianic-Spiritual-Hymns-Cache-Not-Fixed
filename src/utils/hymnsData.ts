@@ -1,12 +1,64 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import hymnsJson from '../data/hymns.json';
 import newHymnsJson from '../data/newhymns.json';
-
 import type { Category, HymnsData, Language, Song } from '../types/hymns';
 
-const hymnsData = hymnsJson as HymnsData;
+// 1. GitHub Raw URLs (Using your specific repository structure)
+const GITHUB_HYMNS_URL = 'https://raw.githubusercontent.com/Santabir/messianic-hymns-app/main/src/data/hymns.json';
+const GITHUB_NEW_HYMNS_URL = 'https://raw.githubusercontent.com/Santabir/messianic-hymns-app/main/src/data/newhymns.json';
+
+// Storage Keys
+const STORAGE_KEY_HYMNS = '@hymns_data_v1';
+const STORAGE_KEY_NEW_HYMNS = '@new_hymns_data_v1';
+
+// 2. Mutable state variables starting with local backups
+let currentHymnsData: HymnsData = hymnsJson as HymnsData;
+let currentNewHymnsData = newHymnsJson as { songs: Song[] };
+
+// 3. The Sync Function to fetch and cache data
+export const syncHymns = async () => {
+  try {
+    const cachedHymns = await AsyncStorage.getItem(STORAGE_KEY_HYMNS);
+    const cachedNewHymns = await AsyncStorage.getItem(STORAGE_KEY_NEW_HYMNS);
+
+    if (cachedHymns) currentHymnsData = JSON.parse(cachedHymns);
+    if (cachedNewHymns) currentNewHymnsData = JSON.parse(cachedNewHymns);
+
+    // 1. CREATE A TIMESTAMP TO BYPASS ALL CACHES
+    const timeStamp = new Date().getTime();
+
+    // 2. ADD ?t=timeStamp TO THE URLS
+    const [hymnsResponse, newHymnsResponse] = await Promise.all([
+      fetch(`${GITHUB_HYMNS_URL}?t=${timeStamp}`).catch(() => null),
+      fetch(`${GITHUB_NEW_HYMNS_URL}?t=${timeStamp}`).catch(() => null)
+    ]);
+
+    if (hymnsResponse && hymnsResponse.ok) {
+      const freshHymns = await hymnsResponse.json();
+      currentHymnsData = freshHymns as HymnsData;
+      await AsyncStorage.setItem(STORAGE_KEY_HYMNS, JSON.stringify(freshHymns));
+    }
+
+    if (newHymnsResponse && newHymnsResponse.ok) {
+      const freshNewHymns = await newHymnsResponse.json();
+      currentNewHymnsData = freshNewHymns;
+      await AsyncStorage.setItem(STORAGE_KEY_NEW_HYMNS, JSON.stringify(freshNewHymns));
+    }
+
+    console.log("Successfully synced latest songbook from GitHub without cache!");
+
+  } catch (error) {
+    console.log("User is offline or fetch failed. Using local/cached songs.");
+  }
+};
+
+// =========================================================================
+// YOUR EXISTING FUNCTIONS (Now reading from the dynamic `current` variables)
+// =========================================================================
 
 export function getCategories(language: Language): Category[] {
-  const baseCategories = hymnsData.categories[language] ?? [];
+  const baseCategories = currentHymnsData.categories[language] ?? [];
+  
   // Dynamically inject the "New Hymns" category at the bottom
   const newHymnsCategory: Category = {
     id: 'new_hymns',
@@ -19,8 +71,8 @@ export function getSongsByCategory(
   categoryId: string,
   language: Language,
 ): Song[] {
-  // Combine both JSON files into one master array of songs instantly
-  const allSongs = [...hymnsData.songs, ...(newHymnsJson.songs as Song[])];
+  // Combine both JSON sources into one master array of songs
+  const allSongs = [...currentHymnsData.songs, ...(currentNewHymnsData.songs as Song[])];
   
   return allSongs
     .filter(
@@ -30,12 +82,12 @@ export function getSongsByCategory(
 }
 
 export function getSongById(songId: string): Song | undefined {
-  // Combine both JSON files to search for the specific ID
-  const allSongs = [...hymnsData.songs, ...(newHymnsJson.songs as Song[])];
+  // Combine both JSON sources to search for the specific ID
+  const allSongs = [...currentHymnsData.songs, ...(currentNewHymnsData.songs as Song[])];
   return allSongs.find((song) => song.id === songId);
 }
 
 export function getAllSongs(): Song[] {
-  // Returns all songs from both files combined
-  return [...hymnsData.songs, ...(newHymnsJson.songs as Song[])];
+  // Returns all songs from both sources combined
+  return [...currentHymnsData.songs, ...(currentNewHymnsData.songs as Song[])];
 }

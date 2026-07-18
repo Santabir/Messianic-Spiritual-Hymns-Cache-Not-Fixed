@@ -15,15 +15,22 @@ const STORAGE_KEY_NEW_HYMNS = '@new_hymns_data_v1';
 let currentHymnsData: HymnsData = hymnsJson as HymnsData;
 let currentNewHymnsData = newHymnsJson as { songs: Song[] };
 
-// 3. The Sync Function to fetch and cache data
-export const syncHymns = async () => {
+// 3. FAST: Instantly load whatever we have saved on the device cache
+export const loadCachedHymns = async () => {
   try {
     const cachedHymns = await AsyncStorage.getItem(STORAGE_KEY_HYMNS);
     const cachedNewHymns = await AsyncStorage.getItem(STORAGE_KEY_NEW_HYMNS);
 
     if (cachedHymns) currentHymnsData = JSON.parse(cachedHymns);
     if (cachedNewHymns) currentNewHymnsData = JSON.parse(cachedNewHymns);
+  } catch (error) {
+    console.log("Error loading cache", error);
+  }
+};
 
+// 4. SLOW: Silently check GitHub for newer versions in the background
+export const fetchBackgroundUpdates = async () => {
+  try {
     // 1. CREATE A TIMESTAMP TO BYPASS ALL CACHES
     const timeStamp = new Date().getTime();
 

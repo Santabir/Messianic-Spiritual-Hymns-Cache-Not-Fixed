@@ -20,8 +20,8 @@ import DownloadAllScreen from './src/screens/DownloadAllScreen';
 import NotificationDetailScreen from './src/screens/NotificationDetailScreen';
 import AboutAppScreen from './src/screens/AboutAppScreen';
 
-// Import the sync function to fetch GitHub updates
-import { syncHymns } from './src/utils/hymnsData';
+// Import the new dual-sync functions
+import { loadCachedHymns, fetchBackgroundUpdates } from './src/utils/hymnsData';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -86,11 +86,13 @@ export default function App() {
   useEffect(() => {
     async function prepare() {
       try {
-        // 1. Start the sync, but DO NOT 'await' it! 
-        // This lets it run invisibly in the background.
-        syncHymns(); 
+        // 1. AWAIT the local storage so the screen instantly draws the cached songs
+        await loadCachedHymns();
+
+        // 2. DO NOT await the GitHub download so it stays invisible in the background
+        fetchBackgroundUpdates();
         
-        // 2. The app immediately moves to this step and opens instantly using existing data.
+        // 3. Keep the slight delay for a smooth UI transition
         await new Promise(resolve => setTimeout(resolve, 600));
       } catch (e) {
         console.warn(e);

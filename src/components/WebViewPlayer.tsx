@@ -1,10 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { WebView } from 'react-native-webview';
 import Slider from '@react-native-community/slider';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import * as FileSystem from 'expo-file-system/legacy';
 
 type PlayerProps = {
+  songId: string; // We need this to name the downloaded file uniquely
   audioUrl: string;
   songTitle: string;
   themeColors: {
@@ -15,13 +17,66 @@ type PlayerProps = {
   };
 };
 
-export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: PlayerProps) {
+export default function WebViewPlayer({ songId, audioUrl, songTitle, themeColors }: PlayerProps) {
   const webViewRef = useRef<WebView>(null);
+  
+  // Audio playback states
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
+
+  // Download system states
+  const [isDownloaded, setIsDownloaded] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
+  const [activeAudioSrc, setActiveAudioSrc] = useState(audioUrl);
+
+  const localFileUri = `${FileSystem.documentDirectory}${songId}.mp3`;
+  // Check if the song is already downloaded when the player opens
+  useEffect(() => {
+    const checkFile = async () => {
+      const fileInfo = await FileSystem.getInfoAsync(localFileUri);
+      if (fileInfo.exists) {
+        setIsDownloaded(true);
+        setActiveAudioSrc(localFileUri); // Play from phone storage!
+      }
+    };
+    checkFile();
+  }, [songId]);
+
+  const handleDownload = async () => {
+    if (isDownloaded || isDownloading) return;
+    setIsDownloading(true);
+
+    const downloadResumable = FileSystem.createDownloadResumable(
+      audioUrl,
+      localFileUri,
+      {},
+      (progressEvent) => {
+        const progress = progressEvent.totalBytesWritten / progressEvent.totalBytesExpectedToWrite;
+        setDownloadProgress(progress);
+      }
+    );
+
+    try {
+      const result = await downloadResumable.downloadAsync();
+      if (result && result.uri) {
+        setIsDownloaded(true);
+        setIsDownloading(false);
+        setActiveAudioSrc(result.uri);
+        
+        // Quietly swap the audio source to the local file without breaking the UI
+        webViewRef.current?.injectJavaScript(`
+          document.getElementById('audio-element').src = "${result.uri}";
+          true;
+        `);
+      }
+    } catch (e) {
+      console.log('Download error:', e);
+      setIsDownloading(false);
+    }
+  };
 
   const playerHtml = `
     <!DOCTYPE html>
@@ -30,7 +85,7 @@ export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: Play
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
       </head>
       <body>
-        <audio id="audio-element" src="${audioUrl}" preload="auto"></audio>
+        <audio id="audio-element" src="${activeAudioSrc}" preload="auto"></audio>
         <script>
           const audio = document.getElementById('audio-element');
           
@@ -47,7 +102,7 @@ export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: Play
           audio.onended = () => sendState('ENDED');
           audio.oncanplay = () => sendState('READY');
           
-          audio.ontimeupdate = () => sendState(isPlaying ? 'PLAYING' : 'UPDATE');
+          audio.ontimeupdate = () => sendState('UPDATE');
           audio.onloadedmetadata = () => sendState('UPDATE');
         </script>
       </body>
@@ -110,9 +165,27 @@ export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: Play
 
   return (
     <View style={[styles.container, { backgroundColor: themeColors.card }]}>
-      <Text style={[styles.title, { color: themeColors.text }]} numberOfLines={1}>
-        {songTitle || "Loading Hymn..."}
-      </Text>
+      
+      {/* HEADER ROW WITH DOWNLOAD BUTTON */}
+      <View style={styles.headerRow}>
+        <Text style={[styles.title, { color: themeColors.text }]} numberOfLines={1}>
+          {songTitle || "Loading Hymn..."}
+        </Text>
+
+        {isDownloaded ? (
+          <Ionicons name="checkmark-circle" size={26} color="#4CAF50" />
+        ) : isDownloading ? (
+          <View style={[styles.progressCircle, { borderColor: themeColors.accent }]}>
+            <Text style={[styles.progressText, { color: themeColors.text }]}>
+              {Math.round(downloadProgress * 100)}%
+            </Text>
+          </View>
+        ) : (
+          <TouchableOpacity onPress={handleDownload} style={styles.downloadBtn}>
+            <Ionicons name="cloud-download-outline" size={26} color={themeColors.text} />
+          </TouchableOpacity>
+        )}
+      </View>
 
       <WebView
         ref={webViewRef}
@@ -121,9 +194,12 @@ export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: Play
         style={{ width: 0, height: 0, opacity: 0 }} 
         mediaPlaybackRequiresUserAction={false}
         allowsInlineMediaPlayback={true}
+        // These 3 lines are CRITICAL for Android to allow playing downloaded files
+        originWhitelist={['*']}
+        allowFileAccess={true}
+        allowFileAccessFromFileURLs={true}
       />
 
-      {/* DRAGGABLE SLIDER ROW */}
       <View style={styles.sliderRow}>
         <Text style={[styles.timeText, { color: themeColors.secondaryText }]}>{formatTime(position)}</Text>
         <Slider
@@ -139,7 +215,6 @@ export default function WebViewPlayer({ audioUrl, songTitle, themeColors }: Play
         <Text style={[styles.timeText, { color: themeColors.secondaryText }]}>{formatTime(duration)}</Text>
       </View>
 
-      {/* 10-SECOND SKIP & PLAY CONTROLS */}
       <View style={styles.controlsRow}>
         <TouchableOpacity onPress={skipBackward} style={styles.controlButton} disabled={isLoading}>
           <MaterialIcons name="replay-10" size={38} color={isLoading ? themeColors.secondaryText : themeColors.text} />
@@ -174,9 +249,33 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
   },
+  headerRow: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+    paddingHorizontal: 10,
+  },
   title: {
     fontSize: 16,
-    marginBottom: 10,
+    fontWeight: 'bold',
+    flex: 1,
+    marginRight: 15,
+  },
+  downloadBtn: {
+    padding: 4,
+  },
+  progressCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  progressText: {
+    fontSize: 9,
     fontWeight: 'bold',
   },
   sliderRow: {
@@ -204,7 +303,7 @@ const styles = StyleSheet.create({
   },
   controlButton: {
     padding: 8,
-    marginTop: -20, // aligns skip buttons better with the large play circle
+    marginTop: -20, 
   },
   playPauseButton: {
     alignItems: 'center',

@@ -32,7 +32,7 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
       playerHeight.value = withTiming(0);
     } else {
       setIsPlayerVisible(true);
-      playerHeight.value = withTiming(200); // Increased height for the new slider UI
+      playerHeight.value = withTiming(200); 
     }
   };
 
@@ -69,7 +69,12 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
     const currentIndex = categorySongs.findIndex((s) => s.id === songId);
     
     if (currentIndex !== -1 && currentIndex < categorySongs.length - 1) {
-      navigation.replace('Lyrics', { language, songId: categorySongs[currentIndex + 1].id, categoryId });
+      navigation.replace('Lyrics', { 
+        language, 
+        songId: categorySongs[currentIndex + 1].id, 
+        categoryId,
+        animation_type: 'slide_from_right'
+      });
     }
   };
 
@@ -79,7 +84,12 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
     const currentIndex = categorySongs.findIndex((s) => s.id === songId);
     
     if (currentIndex > 0) {
-      navigation.replace('Lyrics', { language, songId: categorySongs[currentIndex - 1].id, categoryId });
+      navigation.replace('Lyrics', { 
+        language, 
+        songId: categorySongs[currentIndex - 1].id, 
+        categoryId,
+        animation_type: 'slide_from_left' 
+      });
     }
   };
 
@@ -89,10 +99,21 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
 
   const getThemeColors = () => {
     switch (activeTheme) {
-      case 'light': return { background: '#FFFFFF', text: '#000000', card: '#F0F0F0', icon: '#000000', secondaryText: '#333333', accent: '#569CD6' };
-      case 'vscode': return { background: '#041C32', text: '#D4D4D4', card: '#062846', icon: '#569CD6', secondaryText: '#9CDCFE', accent: '#569CD6' };
+      case 'light': 
+        return { background: '#FFFFFF', text: '#000000', card: '#F0F0F0', icon: '#000000', secondaryText: '#333333', accent: '#569CD6' };
+      case 'vscode': 
+        return { background: '#041C32', text: '#D4D4D4', card: '#062846', icon: '#569CD6', secondaryText: '#9CDCFE', accent: '#569CD6' };
+      
+      case 'sepia': 
+        return { background: '#F4ECD8', text: '#433422', card: '#EAE0C8', icon: '#D97757', secondaryText: '#7A6348', accent: '#D97757' };
+      case 'nord': 
+        return { background: '#2E3440', text: '#ECEFF4', card: '#3B4252', icon: '#88C0D0', secondaryText: '#D8DEE9', accent: '#88C0D0' };
+      case 'midnight_rose': 
+        return { background: '#2B1A20', text: '#F0DDE2', card: '#3A252C', icon: '#D96B85', secondaryText: '#A68A92', accent: '#D96B85' };
+      
       case 'dark':
-      default: return { background: colors.primaryBackground, text: colors.primaryText, card: colors.elevatedBackground, icon: colors.primaryText, secondaryText: colors.secondaryText, accent: '#569CD6' };
+      default: 
+        return { background: colors.primaryBackground, text: colors.primaryText, card: colors.elevatedBackground, icon: colors.primaryText, secondaryText: colors.secondaryText, accent: '#569CD6' };
     }
   };
 
@@ -102,7 +123,11 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: currentColors.background }]}>
-      <ScreenHeader showHomeButton title={song.title} onHomePress={() => navigation.navigate('Category', { language })} />
+      <ScreenHeader 
+        showHomeButton 
+        title={`${song.songNumber}. ${song.title}`} 
+        onHomePress={() => navigation.navigate('Category', { language })} 
+      />
 
       <View style={styles.actionRow}>
         <Pressable onPress={() => toggleFavorite(songId)} style={styles.actionButton}>
@@ -127,6 +152,7 @@ export default function LyricsScreen({ navigation, route }: LyricsScreenProps) {
       <Animated.View style={[styles.playerContainer, { backgroundColor: currentColors.card }, animatedPlayerStyle]}>
         {song?.audioUrl ? (
           <WebViewPlayer 
+            songId={song.id}
             audioUrl={song.audioUrl} 
             songTitle={song.title} 
             themeColors={currentColors} 

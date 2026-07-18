@@ -1,0 +1,55 @@
+[
+  {
+    "id": "notif_1",
+    "type": "new_song",
+    "language": "english",
+    "title": "New Song Added!",
+    "message": "We have added 'Naya,Naya' to the hymnal.",
+    "date": "2026-07-14T10:00:00Z",
+    "targetCategoryId": "new_hymns",
+    "targetSongId": "new_e12" 
+  },
+  {
+    "id": "notif_1_nep",
+    "type": "new_song",
+    "language": "nepali",
+    "title": "नयाँ भजन थपियो!",
+    "message": "हामीले भजन सङ्ग्रहमा 'नयाँ, नयाँ' थपेका छौं।",
+    "date": "2026-07-14T10:00:00Z",
+    "targetCategoryId": "new_hymns",
+    "targetSongId": "new_n12" 
+  },
+  {
+    "id": "notif_2_nep",
+    "type": "update",
+    "language": "nepali",
+    "title": "एप अपडेट भयो",
+    "message": "नयाँ संस्करणमा स्वागत छ! हामीले नयाँ सूचना सुविधा र राम्रो थिमहरू थपेका छौं।",
+    "date": "2026-07-12T10:00:00Z"
+  },
+  {
+  "id": "notif_3_eng",
+  "type": "update",
+  "language": "english",
+  "title": "App Updated",
+  "message": "Welcome to the new version! We added a new notification feature and better themes.",
+  "details": "Welcome to the latest update!\n\nHere is what is new:\n1. We added a brand new Rose Theme.\n2. You can now tap on announcements to read full details.\n3. The 'Download All' button is back in the settings menu!\n\nThank you for using the app.",
+  "date": "2026-07-12T10:00:00Z"
+  },
+  {
+    "id": "notif_4_eng",
+    "type": "about_app",
+    "language": "english",
+    "title": "Welcome to Our App",
+    "message": "Click here to read about the purpose and features of Messianic Spiritual Hymns.",
+    "date": "2026-07-16T10:00:00Z"
+  },
+  {
+    "id": "notif_4_nep",
+    "type": "about_app",
+    "language": "nepali",
+    "title": "हाम्रो एपमा स्वागत छ",
+    "message": "मेसियानिक आत्मिक भजनको उद्देश्य र सुविधाहरूको बारेमा पढ्न यहाँ क्लिक गर्नुहोस्।",
+    "date": "2026-07-16T10:00:00Z"
+  }
+]

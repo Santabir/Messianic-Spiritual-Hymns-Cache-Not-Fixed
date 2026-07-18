@@ -9,21 +9,23 @@ import { getSongById } from '../utils/hymnsData';
 import type { Song } from '../types/hymns';
 
 export default function FavoritesScreen({ navigation }: any) {
-  const { fontSize, activeTheme } = useSettings();
+  const { fontSize, activeTheme, globalLanguage } = useSettings();
   const { favorites } = useFavorites();
 
-  // Retrieve the full song objects for the saved IDs
-  const favoriteSongs = favorites.map(id => getSongById(id)).filter(Boolean) as Song[];
+  const favoriteSongs = favorites
+    .map(id => getSongById(id))
+    .filter(Boolean)
+    .filter((song: any) => song.language === (globalLanguage || 'english')) as Song[];
 
   const getThemeColors = () => {
     switch (activeTheme) {
-      case 'light':
-        return { background: '#FFFFFF', text: '#000000', secondaryText: '#666666', divider: '#E0E0E0' };
-      case 'vscode':
-        return { background: '#041C32', text: '#D4D4D4', secondaryText: '#9CDCFE', divider: '#0A365C' };
+      case 'light': return { background: '#FFFFFF', text: '#000000', secondaryText: '#666666', divider: '#E0E0E0' };
+      case 'vscode': return { background: '#041C32', text: '#D4D4D4', secondaryText: '#9CDCFE', divider: '#0A365C' };
+      case 'sepia': return { background: '#F4ECD8', text: '#433422', secondaryText: '#7A6348', divider: '#EAE0C8' };
+      case 'nord': return { background: '#2E3440', text: '#ECEFF4', secondaryText: '#D8DEE9', divider: '#3B4252' };
+      case 'midnight_rose': return { background: '#2B1A20', text: '#F0DDE2', secondaryText: '#A68A92', divider: '#3A252C' };
       case 'dark':
-      default:
-        return { background: colors.primaryBackground, text: colors.primaryText, secondaryText: colors.secondaryText, divider: colors.divider };
+      default: return { background: colors.primaryBackground, text: colors.primaryText, secondaryText: colors.secondaryText, divider: colors.divider };
     }
   };
 
@@ -31,7 +33,7 @@ export default function FavoritesScreen({ navigation }: any) {
 
   const handleSongPress = (song: any) => {
     navigation.navigate('Lyrics', {
-      language: 'nepali', // Defaulting to nepali for favorites mapping
+      language: globalLanguage || 'english', 
       songId: song.id,
     });
   };
@@ -46,7 +48,7 @@ export default function FavoritesScreen({ navigation }: any) {
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Text style={[styles.emptyText, { color: currentColors.secondaryText, fontSize: fontSize }]}>
-              No favorite hymns saved yet.
+              No favorite hymns saved for this language.
             </Text>
           </View>
         }

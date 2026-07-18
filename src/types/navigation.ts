@@ -14,8 +14,13 @@ export type RootStackParamList = {
     language: Language;
     songId: string;
     categoryId?: string;
+    animation_type?: string;
   };
   Favorites: undefined;
+  DownloadAll: undefined;
+  Notifications: undefined;
+  NotificationDetail: any;
+  AboutApp: any;
 };
 
 export type LanguageScreenProps = NativeStackScreenProps<

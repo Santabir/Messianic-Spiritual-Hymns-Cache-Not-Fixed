@@ -34,3 +34,8 @@ export function getSongById(songId: string): Song | undefined {
   const allSongs = [...hymnsData.songs, ...(newHymnsJson.songs as Song[])];
   return allSongs.find((song) => song.id === songId);
 }
+
+export function getAllSongs(): Song[] {
+  // Returns all songs from both files combined
+  return [...hymnsData.songs, ...(newHymnsJson.songs as Song[])];
+}

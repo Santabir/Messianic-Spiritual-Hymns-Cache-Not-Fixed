@@ -29,27 +29,21 @@ export default function ScreenHeader({
   const getThemeColors = () => {
     switch (activeTheme) {
       case 'light':
-        return {
-          background: '#FFFFFF',
-          text: '#000000',
-          icon: '#000000',
-          divider: '#E0E0E0',
-        };
+        return { background: '#FFFFFF', text: '#000000', icon: '#000000', divider: '#E0E0E0' };
       case 'vscode':
-        return {
-          background: '#041C32',
-          text: '#D4D4D4',
-          icon: '#569CD6', // VS Code blue for navigation icons
-          divider: '#0A365C',
-        };
+        return { background: '#041C32', text: '#D4D4D4', icon: '#569CD6', divider: '#0A365C' };
+      
+      // --- NEW THEMES ---
+      case 'sepia':
+        return { background: '#F4ECD8', text: '#433422', icon: '#D97757', divider: '#EAE0C8' };
+      case 'nord':
+        return { background: '#2E3440', text: '#ECEFF4', icon: '#88C0D0', divider: '#3B4252' };
+      case 'midnight_rose':
+        return { background: '#2B1A20', text: '#F0DDE2', icon: '#D96B85', divider: '#3A252C' };
+      
       case 'dark':
       default:
-        return {
-          background: colors.primaryBackground,
-          text: colors.primaryText,
-          icon: colors.primaryText,
-          divider: colors.divider,
-        };
+        return { background: colors.primaryBackground, text: colors.primaryText, icon: colors.primaryText, divider: colors.divider };
     }
   };
 

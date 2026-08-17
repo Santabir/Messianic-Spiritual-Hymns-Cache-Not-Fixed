@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import notificationsData from '../data/notifications.json';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../config/firebase'; // Ensure this points to your Firebase config
 import { useSettings } from './SettingsContext';
 
 export interface AppNotification {
@@ -31,34 +32,50 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const [viewedSongs, setViewedSongs] = useState<string[]>([]);
   const [activeNotifications, setActiveNotifications] = useState<AppNotification[]>([]);
 
+  // 1. Load local memory for read/viewed states
   useEffect(() => {
     const loadStorage = async () => {
       try {
-        // I have removed the "removeItem" dev tool line from here. 
-        // Now, once you click a song, it stays saved in memory forever!
         const savedRead = await AsyncStorage.getItem('app_read_notifs');
         const savedViewed = await AsyncStorage.getItem('app_viewed_songs');
         if (savedRead) setReadNotifs(JSON.parse(savedRead));
         if (savedViewed) setViewedSongs(JSON.parse(savedViewed));
-      } catch (e) { console.error(e); }
+      } catch (e) { 
+        console.error(e); 
+      }
     };
     loadStorage();
   }, []);
 
+  // 2. Fetch notifications from Firebase and filter out old ones
   useEffect(() => {
-    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const now = Date.now();
-    const currentLang = globalLanguage || 'english';
-    
-    const valid = (notificationsData as AppNotification[]).filter(n => {
-      const notifTime = new Date(n.date).getTime();
-      const isRecent = (now - notifTime) < SEVEN_DAYS_MS;
-      const isLanguageMatch = !n.language || n.language === 'both' || n.language === currentLang;
-      
-      return isRecent && isLanguageMatch;
-    });
-    
-    setActiveNotifications(valid);
+    const fetchAndFilterNotifications = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, 'notifications'));
+        const allNotifs = querySnapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        })) as AppNotification[];
+
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+        const now = Date.now();
+        const currentLang = globalLanguage || 'english';
+        
+        const valid = allNotifs.filter(n => {
+          const notifTime = new Date(n.date).getTime();
+          const isRecent = (now - notifTime) < SEVEN_DAYS_MS;
+          const isLanguageMatch = !n.language || n.language === 'both' || n.language === currentLang;
+          
+          return isRecent && isLanguageMatch;
+        });
+        
+        setActiveNotifications(valid);
+      } catch (error) {
+        console.error("Error fetching notifications from Firebase:", error);
+      }
+    };
+
+    fetchAndFilterNotifications();
   }, [globalLanguage]);
 
   const unreadCount = activeNotifications.filter(n => !readNotifs.includes(n.id)).length;
@@ -71,7 +88,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   };
 
   const isSongNew = (songId: string) => {
-    // Added .trim() here just in case there are accidental blank spaces in your JSON files
     const hasActiveNotif = activeNotifications.some(n => n.targetSongId?.trim() === songId.trim());
     return hasActiveNotif && !viewedSongs.includes(songId);
   };

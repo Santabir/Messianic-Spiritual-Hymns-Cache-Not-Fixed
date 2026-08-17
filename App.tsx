@@ -23,6 +23,8 @@ import AboutAppScreen from './src/screens/AboutAppScreen';
 // Import the new dual-sync functions
 import { loadCachedHymns, fetchBackgroundUpdates } from './src/utils/hymnsData';
 
+// 👇 1. IMPORT THE MIGRATION FUNCTION
+
 SplashScreen.preventAutoHideAsync();
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -82,6 +84,7 @@ function AppNavigator({ onReady }: { onReady: () => void }) {
 
 export default function App() {
   const [appIsReady, setAppIsReady] = useState(false);
+  const [cacheLoaded, setCacheLoaded] = useState(false); 
 
   useEffect(() => {
     async function prepare() {
@@ -92,10 +95,14 @@ export default function App() {
         // 2. DO NOT await the GitHub download so it stays invisible in the background
         fetchBackgroundUpdates();
         
+        
+        
         // 3. Keep the slight delay for a smooth UI transition
         await new Promise(resolve => setTimeout(resolve, 600));
       } catch (e) {
         console.warn(e);
+      } finally {
+        setCacheLoaded(true); 
       }
     }
     prepare();
@@ -106,6 +113,10 @@ export default function App() {
       await SplashScreen.hideAsync();
     }
   }, [appIsReady]);
+
+  if (!cacheLoaded) {
+    return null; 
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }} onLayout={onLayoutRootView}>
